@@ -21,11 +21,13 @@ test('英文版构建没有改写保留的中文版', async () => {
   assert.match(html, /单文件离线版/);
 });
 
-test('双语 README 使用 GitHub 支持的数学定界符且公式块闭合', async () => {
+test('双语 README 使用 GitHub 兼容的数学语法且公式块闭合', async () => {
   for (const name of ['README.md', 'README.zh-CN.md']) {
     const markdown = await readFile(new URL(`../${name}`, import.meta.url), 'utf8');
     assert.doesNotMatch(markdown, /\\\(|\\\)/);
     assert.doesNotMatch(markdown, /\\operatorname(?![A-Za-z])/, `${name} 含有 GitHub 不允许的 operatorname 宏`);
+    assert.doesNotMatch(markdown, /a_t\^\*/, `${name} 含有会触发 Markdown 强调的 a_t^*`);
+    assert.doesNotMatch(markdown, /\\left\\\{|\\right\\\}/, `${name} 含有会被转义破坏的定界花括号`);
     assert.doesNotMatch(markdown, /^```math$/gm);
     assert.doesNotMatch(markdown, /[　-〿＀-￯]\$(?!`)/, `${name} 中文标点后应使用 $\`…\`$ 行内数学语法`);
 

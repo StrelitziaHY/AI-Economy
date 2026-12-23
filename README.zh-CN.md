@@ -43,9 +43,9 @@ z_{t+\Delta t}=\left[1+\left(\frac1{z_t}-1\right)e^{-\lambda_z\Delta t}\right]^{
 $$
 
 $$
-a_t^*=\bar a\,z_t\frac{A_t^{1.4}}{A_t^{1.4}+2^{1.4}},
+a_t^{*}=\bar a\,z_t\frac{A_t^{1.4}}{A_t^{1.4}+2^{1.4}},
 \qquad
-a_{t+\Delta t}=\mathrm{clip}\!\left(a_t+\lambda_a(a_t^*-a_t)\Delta t;0,\bar a\right).
+a_{t+\Delta t}=\mathrm{clip}\!\left(a_t+\lambda_a(a_t^{*}-a_t)\Delta t;0,\bar a\right).
 $$
 
 一般劳动与专家劳动的任务系数为
@@ -91,13 +91,13 @@ $J_t$ 是已经商业化的创新，只有 $(1-\chi_s)J_t$ 作为净需求脉冲
 满负荷产能为
 
 $$
-Q_t=\min\left\{
+Q_t=\min\left\lbrace
 A_{K,t}K_t,\;
 \frac{B_{S,t}L_{S,t}\ell_{S,t}}{h_{S,t}},\;
 \frac{B_{O,t}L_{O,t}\ell_{O,t}}{h_{O,t}},\;
 \frac{E_t}{e_t},\;
 \frac{R_t}{r_t}
-\right\}.
+\right\rbrace.
 $$
 
 能源与材料强度分别按以下形式变化：
@@ -147,10 +147,10 @@ $$
 带薪就业向 $N_{j,t}^{req}/\bar u_N$ 调整，但不能低于当前生产所需劳动：
 
 $$
-N_{j,t+\Delta t}=\mathrm{clip}\!\left\{
+N_{j,t+\Delta t}=\mathrm{clip}\!\left\lbrace
 \max\!\left[N_{j,t}^{req},\,
 N_{j,t}+\lambda_N\left(\frac{N_{j,t}^{req}}{\bar u_N}-N_{j,t}\right)\Delta t\right];0,L_{j,t}
-\right\}.
+\right\rbrace.
 $$
 
 这一设计区分了生产所需劳动与带薪就业。失业率和产能利用率为

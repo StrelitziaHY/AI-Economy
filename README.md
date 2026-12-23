@@ -43,9 +43,9 @@ z_{t+\Delta t}=\left[1+\left(\frac1{z_t}-1\right)e^{-\lambda_z\Delta t}\right]^{
 $$
 
 $$
-a_t^*=\bar a\,z_t\frac{A_t^{1.4}}{A_t^{1.4}+2^{1.4}},
+a_t^{*}=\bar a\,z_t\frac{A_t^{1.4}}{A_t^{1.4}+2^{1.4}},
 \qquad
-a_{t+\Delta t}=\mathrm{clip}\!\left(a_t+\lambda_a(a_t^*-a_t)\Delta t;0,\bar a\right).
+a_{t+\Delta t}=\mathrm{clip}\!\left(a_t+\lambda_a(a_t^{*}-a_t)\Delta t;0,\bar a\right).
 $$
 
 The task coefficients for general and expert labor are
@@ -91,13 +91,13 @@ $J_t$ is commercially realized innovation. Only $(1-\chi_s)J_t$ enters as a net 
 Full-employment capacity is
 
 $$
-Q_t=\min\left\{
+Q_t=\min\left\lbrace
 A_{K,t}K_t,\;
 \frac{B_{S,t}L_{S,t}\ell_{S,t}}{h_{S,t}},\;
 \frac{B_{O,t}L_{O,t}\ell_{O,t}}{h_{O,t}},\;
 \frac{E_t}{e_t},\;
 \frac{R_t}{r_t}
-\right\}.
+\right\rbrace.
 $$
 
 Energy and material intensities evolve as
@@ -147,10 +147,10 @@ $$
 Paid employment adjusts toward $N_{j,t}^{req}/\bar u_N$, but cannot fall below current required labor:
 
 $$
-N_{j,t+\Delta t}=\mathrm{clip}\!\left\{
+N_{j,t+\Delta t}=\mathrm{clip}\!\left\lbrace
 \max\!\left[N_{j,t}^{req},\,
 N_{j,t}+\lambda_N\left(\frac{N_{j,t}^{req}}{\bar u_N}-N_{j,t}\right)\Delta t\right];0,L_{j,t}
-\right\}.
+\right\rbrace.
 $$
 
 This separates productive labor requirements from paid employment. Unemployment is
