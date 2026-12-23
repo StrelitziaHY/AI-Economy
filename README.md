@@ -30,7 +30,7 @@ The equations below describe the **implemented reduced-form model**, not merely 
 
 ### 1. Time, normalization, and notation
 
-The step length is quarterly, $\Delta t=0.25$ years. Initial annual output and total population are normalized to one: $Y_0=1$ and $P_0=1$. The expert and general-household indices are $j\in\{S,O\}$. $\operatorname{clip}(x;a,b)$ denotes projection onto $[a,b]$, and $\sigma(x)=(1+e^{-x})^{-1}$.
+The step length is quarterly, $\Delta t=0.25$ years. Initial annual output and total population are normalized to one: $Y_0=1$ and $P_0=1$. The expert and general-household indices are $j\in\{S,O\}$. $\mathrm{clip}(x;a,b)$ denotes projection onto $[a,b]$, and $\sigma(x)=(1+e^{-x})^{-1}$.
 
 ### 2. AI capability, adoption, and automation
 
@@ -45,7 +45,7 @@ $$
 $$
 a_t^*=\bar a\,z_t\frac{A_t^{1.4}}{A_t^{1.4}+2^{1.4}},
 \qquad
-a_{t+\Delta t}=\operatorname{clip}\!\left(a_t+\lambda_a(a_t^*-a_t)\Delta t;0,\bar a\right).
+a_{t+\Delta t}=\mathrm{clip}\!\left(a_t+\lambda_a(a_t^*-a_t)\Delta t;0,\bar a\right).
 $$
 
 The task coefficients for general and expert labor are
@@ -81,7 +81,7 @@ m_t=\sigma\!\left(80\left[(1-\chi_s)0.08Y_{t-1}-F\right]\right),
 $$
 
 $$
-n_{t+\Delta t}=\operatorname{clip}\!\left[n_t+(J_t-\delta_n n_t)\Delta t;0,0.8\right].
+n_{t+\Delta t}=\mathrm{clip}\!\left[n_t+(J_t-\delta_n n_t)\Delta t;0,0.8\right].
 $$
 
 $J_t$ is commercially realized innovation. Only $(1-\chi_s)J_t$ enters as a net demand impulse; technological feasibility therefore does not automatically imply commercial viability or net new demand.
@@ -127,7 +127,7 @@ Consequently, $Y=C+I+G$ holds by construction, while unmet demand is separately 
 Class consumption is income-driven. For owners and experts, $C_{j,t}^d=c_jY^d_{j,t-1}$. General-household desired consumption also includes one-half of the net innovation impulse relative to its initial baseline. The investment rate applied to capital is
 
 $$
-i_t^K=\operatorname{clip}\!\left[
+i_t^K=\mathrm{clip}\!\left[
 \delta+g^T+0.025(u_{t-1}-u_0)
 +0.12(r^{net,after\ tax}_{t-1}-r_0)
 +0.50(J^{net}_t-J^{net}_0);0,0.25
@@ -141,13 +141,13 @@ where $J^{net}=(1-\chi_s)J$, $I_t^d=K_t i_t^K$, and $G_t^d=(g_0+0.02\,reform)Y_{
 Labor strictly required for production is
 
 $$
-N_{j,t}^{req}=\operatorname{clip}\!\left(\frac{h_{j,t}Y_t}{B_{j,t}\ell_{j,t}};0,L_{j,t}\right).
+N_{j,t}^{req}=\mathrm{clip}\!\left(\frac{h_{j,t}Y_t}{B_{j,t}\ell_{j,t}};0,L_{j,t}\right).
 $$
 
 Paid employment adjusts toward $N_{j,t}^{req}/\bar u_N$, but cannot fall below current required labor:
 
 $$
-N_{j,t+\Delta t}=\operatorname{clip}\!\left\{
+N_{j,t+\Delta t}=\mathrm{clip}\!\left\{
 \max\!\left[N_{j,t}^{req},\,
 N_{j,t}+\lambda_N\left(\frac{N_{j,t}^{req}}{\bar u_N}-N_{j,t}\right)\Delta t\right];0,L_{j,t}
 \right\}.
@@ -165,12 +165,12 @@ $$
 The target labor share and target hourly-wage growth are
 
 $$
-\omega^*=\operatorname{clip}\!\left(\omega_0e^{0.15(\mathcal L-0.30)};0.35,0.75\right),
+\omega^*=\mathrm{clip}\!\left(\omega_0e^{0.15(\mathcal L-0.30)};0.35,0.75\right),
 $$
 
 $$
 g_t^{w*}=\chi_w\widehat g_{prod,t}
-+\operatorname{clip}\!\left(\phi(e_{t-1}-e_0);-0.06,0.06\right)
++\mathrm{clip}\!\left(\phi(e_{t-1}-e_0);-0.06,0.06\right)
 +0.015(\mathcal L-0.30)
 -0.25\ln\!\left(\frac{\omega_{t-1}}{\omega^*}\right).
 $$
@@ -178,7 +178,7 @@ $$
 Here $\mathcal L$ denotes labor bargaining strength, and $e$ is the employment rate. Wage-growth adjustment and hourly wages obey
 
 $$
-g_{t+\Delta t}^{w}=\operatorname{clip}\!\left[g_t^w+0.5(g_t^{w*}-g_t^w)\Delta t;-0.10,0.15\right],
+g_{t+\Delta t}^{w}=\mathrm{clip}\!\left[g_t^w+0.5(g_t^{w*}-g_t^w)\Delta t;-0.10,0.15\right],
 \qquad
 w_{t+\Delta t}=w_te^{g_{t+\Delta t}^{w}\Delta t}.
 $$
@@ -186,11 +186,11 @@ $$
 Working time converts part of the gap between productivity and output growth into leisure:
 
 $$
-g_t^\ell=\operatorname{clip}\!\left[-\tau_\ell\mathcal L\max(0,g_{prod,t-1}-g_{Y,t-1});-0.04,0.04\right],
+g_t^\ell=\mathrm{clip}\!\left[-\tau_\ell\mathcal L\max(0,g_{prod,t-1}-g_{Y,t-1});-0.04,0.04\right],
 $$
 
 $$
-\ell_{t+\Delta t}=\operatorname{clip}\!\left(\ell_te^{g_t^\ell\Delta t};0.30,1.30\right).
+\ell_{t+\Delta t}=\mathrm{clip}\!\left(\ell_te^{g_t^\ell\Delta t};0.30,1.30\right).
 $$
 
 ### 7. Distribution, rents, and fiscal accounts
@@ -248,7 +248,7 @@ $$
 $$
 B_{t+\Delta t}=B_t+Deficit_t\Delta t,
 \qquad
-\theta_{K,t+\Delta t}=\operatorname{clip}(\theta_{K,t}-s_{own}\Delta t;0.05,1-\theta_S).
+\theta_{K,t+\Delta t}=\mathrm{clip}(\theta_{K,t}-s_{own}\Delta t;0.05,1-\theta_S).
 $$
 
 The general-household ownership share is $\theta_O=1-\theta_K-\theta_S$, so social ownership transfers claims rather than destroying them.
@@ -258,17 +258,17 @@ The general-household ownership share is $\theta_O=1-\theta_K-\theta_S$, so soci
 The uncertainty view runs 80 deterministic samples with seed `20261223`. Pseudorandom standard-normal shocks $\epsilon$ perturb
 
 $$
-g_A'=\operatorname{clip}(g_Ae^{0.35\epsilon};0,0.30),
+g_A'=\mathrm{clip}(g_Ae^{0.35\epsilon};0,0.30),
 \qquad
-\lambda_z'=\operatorname{clip}(\lambda_ze^{0.25\epsilon};0.02,0.80),
+\lambda_z'=\mathrm{clip}(\lambda_ze^{0.25\epsilon};0.02,0.80),
 $$
 
 $$
-\chi_s'=\operatorname{clip}(\chi_s+0.08\epsilon;0,1),
+\chi_s'=\mathrm{clip}(\chi_s+0.08\epsilon;0,1),
 \quad
-g_E'=\operatorname{clip}(g_E+0.005\epsilon;-0.05,0.10),
+g_E'=\mathrm{clip}(g_E+0.005\epsilon;-0.05,0.10),
 \quad
-g_R'=\operatorname{clip}(g_R+0.005\epsilon;-0.05,0.08).
+g_R'=\mathrm{clip}(g_R+0.005\epsilon;-0.05,0.08).
 $$
 
 The fan charts show the sample median and 10th/90th percentiles. These are **scenario-sensitivity bands**, not estimated predictive distributions or frequentist confidence intervals.

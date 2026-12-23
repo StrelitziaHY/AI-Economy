@@ -30,7 +30,7 @@
 
 ### 1. 时间、归一化与符号
 
-模型采用季度步长，$`\Delta t=0.25`$ 年。基期年产出与总人口均归一化为 1：$`Y_0=1`$、$`P_0=1`$。专家和一般家庭的指标为 $j\in\{S,O\}$。$`\operatorname{clip}(x;a,b)`$ 表示把 $x$ 投影到区间 $[a,b]$，$`\sigma(x)=(1+e^{-x})^{-1}`$。
+模型采用季度步长，$`\Delta t=0.25`$ 年。基期年产出与总人口均归一化为 1：$`Y_0=1`$、$`P_0=1`$。专家和一般家庭的指标为 $j\in\{S,O\}$。$`\mathrm{clip}(x;a,b)`$ 表示把 $x$ 投影到区间 $[a,b]$，$`\sigma(x)=(1+e^{-x})^{-1}`$。
 
 ### 2. AI 能力、采用与自动化
 
@@ -45,7 +45,7 @@ $$
 $$
 a_t^*=\bar a\,z_t\frac{A_t^{1.4}}{A_t^{1.4}+2^{1.4}},
 \qquad
-a_{t+\Delta t}=\operatorname{clip}\!\left(a_t+\lambda_a(a_t^*-a_t)\Delta t;0,\bar a\right).
+a_{t+\Delta t}=\mathrm{clip}\!\left(a_t+\lambda_a(a_t^*-a_t)\Delta t;0,\bar a\right).
 $$
 
 一般劳动与专家劳动的任务系数为
@@ -81,7 +81,7 @@ m_t=\sigma\!\left(80\left[(1-\chi_s)0.08Y_{t-1}-F\right]\right),
 $$
 
 $$
-n_{t+\Delta t}=\operatorname{clip}\!\left[n_t+(J_t-\delta_n n_t)\Delta t;0,0.8\right].
+n_{t+\Delta t}=\mathrm{clip}\!\left[n_t+(J_t-\delta_n n_t)\Delta t;0,0.8\right].
 $$
 
 $J_t$ 是已经商业化的创新，只有 $(1-\chi_s)J_t$ 作为净需求脉冲进入需求机制。因此，技术可行性不自动等于商业可行性，也不自动等于净新增需求。
@@ -127,7 +127,7 @@ $$
 各阶级消费由收入驱动。所有者与专家满足 $C_{j,t}^d=c_jY^d_{j,t-1}$；一般家庭的意愿消费还包含净创新脉冲相对于初始基准差额的一半。作用于资本存量的投资率为
 
 $$
-i_t^K=\operatorname{clip}\!\left[
+i_t^K=\mathrm{clip}\!\left[
 \delta+g^T+0.025(u_{t-1}-u_0)
 +0.12(r^{net,after\ tax}_{t-1}-r_0)
 +0.50(J^{net}_t-J^{net}_0);0,0.25
@@ -141,13 +141,13 @@ $$
 当前生产严格需要的劳动为
 
 $$
-N_{j,t}^{req}=\operatorname{clip}\!\left(\frac{h_{j,t}Y_t}{B_{j,t}\ell_{j,t}};0,L_{j,t}\right).
+N_{j,t}^{req}=\mathrm{clip}\!\left(\frac{h_{j,t}Y_t}{B_{j,t}\ell_{j,t}};0,L_{j,t}\right).
 $$
 
 带薪就业向 $N_{j,t}^{req}/\bar u_N$ 调整，但不能低于当前生产所需劳动：
 
 $$
-N_{j,t+\Delta t}=\operatorname{clip}\!\left\{
+N_{j,t+\Delta t}=\mathrm{clip}\!\left\{
 \max\!\left[N_{j,t}^{req},\,
 N_{j,t}+\lambda_N\left(\frac{N_{j,t}^{req}}{\bar u_N}-N_{j,t}\right)\Delta t\right];0,L_{j,t}
 \right\}.
@@ -165,12 +165,12 @@ $$
 目标劳动份额和目标小时工资增速为
 
 $$
-\omega^*=\operatorname{clip}\!\left(\omega_0e^{0.15(\mathcal L-0.30)};0.35,0.75\right),
+\omega^*=\mathrm{clip}\!\left(\omega_0e^{0.15(\mathcal L-0.30)};0.35,0.75\right),
 $$
 
 $$
 g_t^{w*}=\chi_w\widehat g_{prod,t}
-+\operatorname{clip}\!\left(\phi(e_{t-1}-e_0);-0.06,0.06\right)
++\mathrm{clip}\!\left(\phi(e_{t-1}-e_0);-0.06,0.06\right)
 +0.015(\mathcal L-0.30)
 -0.25\ln\!\left(\frac{\omega_{t-1}}{\omega^*}\right).
 $$
@@ -178,7 +178,7 @@ $$
 其中 $\mathcal L$ 是劳工议价强度，$`e`$ 是就业率。工资增速状态与小时工资按以下方式更新：
 
 $$
-g_{t+\Delta t}^{w}=\operatorname{clip}\!\left[g_t^w+0.5(g_t^{w*}-g_t^w)\Delta t;-0.10,0.15\right],
+g_{t+\Delta t}^{w}=\mathrm{clip}\!\left[g_t^w+0.5(g_t^{w*}-g_t^w)\Delta t;-0.10,0.15\right],
 \qquad
 w_{t+\Delta t}=w_te^{g_{t+\Delta t}^{w}\Delta t}.
 $$
@@ -186,11 +186,11 @@ $$
 工时把生产率增长与产出增长之间的一部分差额转化为闲暇：
 
 $$
-g_t^\ell=\operatorname{clip}\!\left[-\tau_\ell\mathcal L\max(0,g_{prod,t-1}-g_{Y,t-1});-0.04,0.04\right],
+g_t^\ell=\mathrm{clip}\!\left[-\tau_\ell\mathcal L\max(0,g_{prod,t-1}-g_{Y,t-1});-0.04,0.04\right],
 $$
 
 $$
-\ell_{t+\Delta t}=\operatorname{clip}\!\left(\ell_te^{g_t^\ell\Delta t};0.30,1.30\right).
+\ell_{t+\Delta t}=\mathrm{clip}\!\left(\ell_te^{g_t^\ell\Delta t};0.30,1.30\right).
 $$
 
 ### 7. 分配、租金与财政核算
@@ -248,7 +248,7 @@ $$
 $$
 B_{t+\Delta t}=B_t+Deficit_t\Delta t,
 \qquad
-\theta_{K,t+\Delta t}=\operatorname{clip}(\theta_{K,t}-s_{own}\Delta t;0.05,1-\theta_S).
+\theta_{K,t+\Delta t}=\mathrm{clip}(\theta_{K,t}-s_{own}\Delta t;0.05,1-\theta_S).
 $$
 
 一般家庭的财产份额为 $\theta_O=1-\theta_K-\theta_S$，所以社会所有权机制转移财产索取权，而不是销毁这些索取权。
@@ -258,17 +258,17 @@ $$
 不确定性视图使用种子 `20261223` 进行 80 次确定性抽样。伪随机标准正态冲击 $\epsilon$ 扰动以下参数：
 
 $$
-g_A'=\operatorname{clip}(g_Ae^{0.35\epsilon};0,0.30),
+g_A'=\mathrm{clip}(g_Ae^{0.35\epsilon};0,0.30),
 \qquad
-\lambda_z'=\operatorname{clip}(\lambda_ze^{0.25\epsilon};0.02,0.80),
+\lambda_z'=\mathrm{clip}(\lambda_ze^{0.25\epsilon};0.02,0.80),
 $$
 
 $$
-\chi_s'=\operatorname{clip}(\chi_s+0.08\epsilon;0,1),
+\chi_s'=\mathrm{clip}(\chi_s+0.08\epsilon;0,1),
 \quad
-g_E'=\operatorname{clip}(g_E+0.005\epsilon;-0.05,0.10),
+g_E'=\mathrm{clip}(g_E+0.005\epsilon;-0.05,0.10),
 \quad
-g_R'=\operatorname{clip}(g_R+0.005\epsilon;-0.05,0.08).
+g_R'=\mathrm{clip}(g_R+0.005\epsilon;-0.05,0.08).
 $$
 
 扇形图给出样本中位数和第 10/90 百分位数。它们是**情景敏感性区间**，不是估计得到的预测分布或频率学置信区间。

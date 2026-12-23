@@ -25,6 +25,7 @@ test('双语 README 使用 GitHub 支持的数学定界符且公式块闭合', a
   for (const name of ['README.md', 'README.zh-CN.md']) {
     const markdown = await readFile(new URL(`../${name}`, import.meta.url), 'utf8');
     assert.doesNotMatch(markdown, /\\\(|\\\)/);
+    assert.doesNotMatch(markdown, /\\operatorname(?![A-Za-z])/, `${name} 含有 GitHub 不允许的 operatorname 宏`);
     assert.doesNotMatch(markdown, /^```math$/gm);
     assert.doesNotMatch(markdown, /[　-〿＀-￯]\$(?!`)/, `${name} 中文标点后应使用 $\`…\`$ 行内数学语法`);
 
