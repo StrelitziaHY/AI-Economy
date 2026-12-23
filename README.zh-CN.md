@@ -30,67 +30,67 @@
 
 ### 1. 时间、归一化与符号
 
-模型采用季度步长，\(\Delta t=0.25\) 年。基期年产出与总人口均归一化为 1：\(Y_0=1\)、\(P_0=1\)。专家和一般家庭的指标为 \(j\in\{S,O\}\)。\(\operatorname{clip}(x;a,b)\) 表示把 \(x\) 投影到区间 \([a,b]\)，\(\sigma(x)=(1+e^{-x})^{-1}\)。
+模型采用季度步长，$\Delta t=0.25$ 年。基期年产出与总人口均归一化为 1：$Y_0=1$、$P_0=1$。专家和一般家庭的指标为 $j\in\{S,O\}$。$\operatorname{clip}(x;a,b)$ 表示把 $x$ 投影到区间 $[a,b]$，$\sigma(x)=(1+e^{-x})^{-1}$。
 
 ### 2. AI 能力、采用与自动化
 
 前沿能力指数指数增长，企业采用服从 Logistic 递推，实际自动化逐渐向技术可行目标调整：
 
-```math
+$$
 A_{t+\Delta t}=A_t e^{g_A\Delta t},
 \qquad
 z_{t+\Delta t}=\left[1+\left(\frac1{z_t}-1\right)e^{-\lambda_z\Delta t}\right]^{-1},
-```
+$$
 
-```math
+$$
 a_t^*=\bar a\,z_t\frac{A_t^{1.4}}{A_t^{1.4}+2^{1.4}},
 \qquad
 a_{t+\Delta t}=\operatorname{clip}\!\left(a_t+\lambda_a(a_t^*-a_t)\Delta t;0,\bar a\right).
-```
+$$
 
 一般劳动与专家劳动的任务系数为
 
-```math
+$$
 f_O=\max(0.03,\,1-a+\nu_O n),
-```
+$$
 
-```math
+$$
 f_S=\max(0.03,\,1-\rho_S a+\chi_S a+\nu_S n),
 \qquad h_j=h_j^{base}f_j,
-```
+$$
 
-其中 \(n\) 表示新产业活动，\(\rho_S\) 是专家任务相对于一般任务的可自动化比例，\(\chi_S\) 表示监督、责任与合法性节点需求，\(\nu_j\) 衡量新任务创造。
+其中 $n$ 表示新产业活动，$\rho_S$ 是专家任务相对于一般任务的可自动化比例，$\chi_S$ 表示监督、责任与合法性节点需求，$\nu_j$ 衡量新任务创造。
 
 ### 3. 创新与商业化
 
 潜在创新形成率为
 
-```math
+$$
 \widetilde J_t=\varepsilon_R A_t^{0.35}
 \left(\frac{s_{RD}}{0.025}\right)^{0.6}
 \left(\frac{L_{S,t}}{L_{S,0}}\right)^{0.2}
 \left(\frac{E_t}{E_0}\right)^{0.1}
 \max\!\left(0,1-\frac{n_t}{0.8}\right).
-```
+$$
 
-新活动还必须通过商业收益检验。设新需求替代旧需求的比例为 \(\chi_s\)，进入成本为 \(F\)，上一期产出为 \(Y_{t-1}\)，则
+新活动还必须通过商业收益检验。设新需求替代旧需求的比例为 $\chi_s$，进入成本为 $F$，上一期产出为 $Y_{t-1}$，则
 
-```math
+$$
 m_t=\sigma\!\left(80\left[(1-\chi_s)0.08Y_{t-1}-F\right]\right),
 \qquad J_t=\widetilde J_t m_t,
-```
+$$
 
-```math
+$$
 n_{t+\Delta t}=\operatorname{clip}\!\left[n_t+(J_t-\delta_n n_t)\Delta t;0,0.8\right].
-```
+$$
 
-\(J_t\) 是已经商业化的创新，只有 \((1-\chi_s)J_t\) 作为净需求脉冲进入需求机制。因此，技术可行性不自动等于商业可行性，也不自动等于净新增需求。
+$J_t$ 是已经商业化的创新，只有 $(1-\chi_s)J_t$ 作为净需求脉冲进入需求机制。因此，技术可行性不自动等于商业可行性，也不自动等于净新增需求。
 
 ### 4. 五类物质产能与需求约束产出
 
 满负荷产能为
 
-```math
+$$
 Q_t=\min\left\{
 A_{K,t}K_t,\;
 \frac{B_{S,t}L_{S,t}\ell_{S,t}}{h_{S,t}},\;
@@ -98,141 +98,141 @@ A_{K,t}K_t,\;
 \frac{E_t}{e_t},\;
 \frac{R_t}{r_t}
 \right\}.
-```
+$$
 
 能源与材料强度分别按以下形式变化：
 
-```math
+$$
 e_t=e^{-\eta_Et}\frac{1+\iota_En_t}{1+\iota_En_0},
 \qquad
 r_t=e^{-\eta_Rt}\frac{1+\iota_Rn_t}{1+\iota_Rn_0},
-```
+$$
 
-且 \(E_t=E_0e^{g_Et}\)、\(R_t=R_0e^{g_Rt}\)。意愿需求与实际产出为
+且 $E_t=E_0e^{g_Et}$、$R_t=R_0e^{g_Rt}$。意愿需求与实际产出为
 
-```math
+$$
 D_t=C_t^d+I_t^d+G_t^d,
 \qquad
 Y_t=\max(0,\min(D_t,Q_t)).
-```
+$$
 
-若 \(D_t>0\)，配给系数为 \(\rho_t=Y_t/D_t\)，并且
+若 $D_t>0$，配给系数为 $\rho_t=Y_t/D_t$，并且
 
-```math
+$$
 (C_t,I_t,G_t)=\rho_t(C_t^d,I_t^d,G_t^d).
-```
+$$
 
-所以 \(Y=C+I+G\) 按构造成立；未满足需求另行记录为 \(\max(0,D-Y)\)。
+所以 $Y=C+I+G$ 按构造成立；未满足需求另行记录为 $\max(0,D-Y)$。
 
-各阶级消费由收入驱动。所有者与专家满足 \(C_{j,t}^d=c_jY^d_{j,t-1}\)；一般家庭的意愿消费还包含净创新脉冲相对于初始基准差额的一半。作用于资本存量的投资率为
+各阶级消费由收入驱动。所有者与专家满足 $C_{j,t}^d=c_jY^d_{j,t-1}$；一般家庭的意愿消费还包含净创新脉冲相对于初始基准差额的一半。作用于资本存量的投资率为
 
-```math
+$$
 i_t^K=\operatorname{clip}\!\left[
 \delta+g^T+0.025(u_{t-1}-u_0)
 +0.12(r^{net,after\ tax}_{t-1}-r_0)
 +0.50(J^{net}_t-J^{net}_0);0,0.25
 \right],
-```
+$$
 
-其中 \(J^{net}=(1-\chi_s)J\)、\(I_t^d=K_t i_t^K\)，政府意愿支出为 \(G_t^d=(g_0+0.02\,reform)Y_{t-1}\)。
+其中 $J^{net}=(1-\chi_s)J$、$I_t^d=K_t i_t^K$，政府意愿支出为 $G_t^d=(g_0+0.02\,reform)Y_{t-1}$。
 
 ### 5. 所需劳动、带薪就业与失业
 
 当前生产严格需要的劳动为
 
-```math
+$$
 N_{j,t}^{req}=\operatorname{clip}\!\left(\frac{h_{j,t}Y_t}{B_{j,t}\ell_{j,t}};0,L_{j,t}\right).
-```
+$$
 
-带薪就业向 \(N_{j,t}^{req}/\bar u_N\) 调整，但不能低于当前生产所需劳动：
+带薪就业向 $N_{j,t}^{req}/\bar u_N$ 调整，但不能低于当前生产所需劳动：
 
-```math
+$$
 N_{j,t+\Delta t}=\operatorname{clip}\!\left\{
 \max\!\left[N_{j,t}^{req},\,
 N_{j,t}+\lambda_N\left(\frac{N_{j,t}^{req}}{\bar u_N}-N_{j,t}\right)\Delta t\right];0,L_{j,t}
 \right\}.
-```
+$$
 
 这一设计区分了生产所需劳动与带薪就业。失业率和产能利用率为
 
-```math
+$$
 U_t=1-\frac{N_{S,t}+N_{O,t}}{L_{S,t}+L_{O,t}},
 \qquad u_t=\frac{Y_t}{Q_t}.
-```
+$$
 
 ### 6. 工资冲突与工时
 
 目标劳动份额和目标小时工资增速为
 
-```math
+$$
 \omega^*=\operatorname{clip}\!\left(\omega_0e^{0.15(\mathcal L-0.30)};0.35,0.75\right),
-```
+$$
 
-```math
+$$
 g_t^{w*}=\chi_w\widehat g_{prod,t}
 +\operatorname{clip}\!\left(\phi(e_{t-1}-e_0);-0.06,0.06\right)
 +0.015(\mathcal L-0.30)
 -0.25\ln\!\left(\frac{\omega_{t-1}}{\omega^*}\right).
-```
+$$
 
-其中 \(\mathcal L\) 是劳工议价强度，\(e\) 是就业率。工资增速状态与小时工资按以下方式更新：
+其中 $\mathcal L$ 是劳工议价强度，$e$ 是就业率。工资增速状态与小时工资按以下方式更新：
 
-```math
+$$
 g_{t+\Delta t}^{w}=\operatorname{clip}\!\left[g_t^w+0.5(g_t^{w*}-g_t^w)\Delta t;-0.10,0.15\right],
 \qquad
 w_{t+\Delta t}=w_te^{g_{t+\Delta t}^{w}\Delta t}.
-```
+$$
 
 工时把生产率增长与产出增长之间的一部分差额转化为闲暇：
 
-```math
+$$
 g_t^\ell=\operatorname{clip}\!\left[-\tau_\ell\mathcal L\max(0,g_{prod,t-1}-g_{Y,t-1});-0.04,0.04\right],
-```
+$$
 
-```math
+$$
 \ell_{t+\Delta t}=\operatorname{clip}\!\left(\ell_te^{g_t^\ell\Delta t};0.30,1.30\right).
-```
+$$
 
 ### 7. 分配、租金与财政核算
 
-专家和一般劳动总工资分别为 \(W_j=w_j\ell_jN_j\)。财产收入及其分解为
+专家和一般劳动总工资分别为 $W_j=w_j\ell_jN_j$。财产收入及其分解为
 
-```math
+$$
 \Pi=Y-W_S-W_O,
 \qquad
 \Pi=\Pi_P+R_{IP}+R_E+R_R.
-```
+$$
 
 租金权重为
 
-```math
+$$
 q_{IP}=0.24(1-policy),
 \quad
 q_E=0.05\left[1+2\max(0,D/Q_E-1)\right],
 \quad
 q_R=0.08\left[1+2\max(0,D/Q_R-1)\right].
-```
+$$
 
-当权重之和超过 \(0.65\) 时，各项按比例缩放；\(\Pi_P\) 是扣除稀缺租金后的生产性利润。家庭阶级 \(j\) 的总收入为
+当权重之和超过 $0.65$ 时，各项按比例缩放；$\Pi_P$ 是扣除稀缺租金后的生产性利润。家庭阶级 $j$ 的总收入为
 
-```math
+$$
 Y_j^g=W_j+\theta_j(\Pi+iB),
 \qquad W_K=0,
-```
+$$
 
-其中 \(\theta_j\) 是该阶级的财产持有份额。可支配收入扣除所得税和租金税，并加入转移支付：
+其中 $\theta_j$ 是该阶级的财产持有份额。可支配收入扣除所得税和租金税，并加入转移支付：
 
-```math
+$$
 Y_j^d=Y_j^g-Tax_j^{income}-Tax_j^{rent}+T_j.
-```
+$$
 
 财政赤字和私人储蓄恒等式为
 
-```math
+$$
 Deficit=G+T+iB-Tax,
 \qquad
 S_{private}=\sum_jY_j^d-C=I+Deficit.
-```
+$$
 
 报告的基尼系数由三个阶级的人口份额和阶级人均可支配收入的组间洛伦兹曲线梯形积分得到。它是**组间不平等的下界**，不是完整个人收入基尼系数。
 
@@ -240,36 +240,36 @@ S_{private}=\sum_jY_j^d-C=I+Deficit.
 
 商业化创新还会导致旧资本额外报废：
 
-```math
+$$
 K_{t+\Delta t}=\max\!\left(0.05,\,
 K_t+\left[I_t-\delta K_t-\delta_{cd}J_tK_t\right]\Delta t\right),
-```
+$$
 
-```math
+$$
 B_{t+\Delta t}=B_t+Deficit_t\Delta t,
 \qquad
 \theta_{K,t+\Delta t}=\operatorname{clip}(\theta_{K,t}-s_{own}\Delta t;0.05,1-\theta_S).
-```
+$$
 
-一般家庭的财产份额为 \(\theta_O=1-\theta_K-\theta_S\)，所以社会所有权机制转移财产索取权，而不是销毁这些索取权。
+一般家庭的财产份额为 $\theta_O=1-\theta_K-\theta_S$，所以社会所有权机制转移财产索取权，而不是销毁这些索取权。
 
 ### 9. 固定种子敏感性分析
 
-不确定性视图使用种子 `20261223` 进行 80 次确定性抽样。伪随机标准正态冲击 \(\epsilon\) 扰动以下参数：
+不确定性视图使用种子 `20261223` 进行 80 次确定性抽样。伪随机标准正态冲击 $\epsilon$ 扰动以下参数：
 
-```math
+$$
 g_A'=\operatorname{clip}(g_Ae^{0.35\epsilon};0,0.30),
 \qquad
 \lambda_z'=\operatorname{clip}(\lambda_ze^{0.25\epsilon};0.02,0.80),
-```
+$$
 
-```math
+$$
 \chi_s'=\operatorname{clip}(\chi_s+0.08\epsilon;0,1),
 \quad
 g_E'=\operatorname{clip}(g_E+0.005\epsilon;-0.05,0.10),
 \quad
 g_R'=\operatorname{clip}(g_R+0.005\epsilon;-0.05,0.08).
-```
+$$
 
 扇形图给出样本中位数和第 10/90 百分位数。它们是**情景敏感性区间**，不是估计得到的预测分布或频率学置信区间。
 
@@ -284,7 +284,7 @@ g_R'=\operatorname{clip}(g_R+0.005\epsilon;-0.05,0.08).
 | 人类节点 | 认证收紧、监督需求与专家稀缺增强 |
 | 创新投资 | 研发和商业化增强，进入成本与需求替代下降 |
 
-全部参数均有中性默认值。输出包括 \(Y,Q,D,u,U,\omega\)、阶级可支配收入、组间基尼、带薪与生产所需劳动、工时、资本、债务、利润、租金、能源/资源吞吐、瓶颈类型和核算残差。
+全部参数均有中性默认值。输出包括 $Y,Q,D,u,U,\omega$、阶级可支配收入、组间基尼、带薪与生产所需劳动、工时、资本、债务、利润、租金、能源/资源吞吐、瓶颈类型和核算残差。
 
 ## 开发与验证
 
