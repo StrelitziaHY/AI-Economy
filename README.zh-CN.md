@@ -43,9 +43,9 @@ z_{t+\Delta t}=\left[1+\left(\frac1{z_t}-1\right)e^{-\lambda_z\Delta t}\right]^{
 $$
 
 $$
-a_t^{*}=\bar a\,z_t\frac{A_t^{1.4}}{A_t^{1.4}+2^{1.4}},
+a_t^{\ast}=\bar a\,z_t\frac{A_t^{1.4}}{A_t^{1.4}+2^{1.4}},
 \qquad
-a_{t+\Delta t}=\mathrm{clip}\!\left(a_t+\lambda_a(a_t^{*}-a_t)\Delta t;0,\bar a\right).
+a_{t+\Delta t}=\mathrm{clip}\!\left(a_t+\lambda_a(a_t^{\ast}-a_t)\Delta t;0,\bar a\right).
 $$
 
 一般劳动与专家劳动的任务系数为
