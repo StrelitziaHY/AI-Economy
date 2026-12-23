@@ -26,6 +26,7 @@ test('双语 README 使用 GitHub 支持的数学定界符且公式块闭合', a
     const markdown = await readFile(new URL(`../${name}`, import.meta.url), 'utf8');
     assert.doesNotMatch(markdown, /\\\(|\\\)/);
     assert.doesNotMatch(markdown, /^```math$/gm);
+    assert.doesNotMatch(markdown, /[　-〿＀-￯]\$(?!`)/, `${name} 中文标点后应使用 $\`…\`$ 行内数学语法`);
 
     let displayMath = false;
     let fencedCode = false;
