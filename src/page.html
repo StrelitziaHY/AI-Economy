@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="先进人工智能条件下资本主义的任务、需求、分配与物质约束动力学模拟器">
+  <title>临界 · AI政治经济学实验室</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m6 5 10 7-10 7ZM18 5v14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7M4 10V4m0 6h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v14c-4-1-6 0-8 2-2-2-4-3-8-2Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h10m4 0h2"/><circle cx="14" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2Z"/><path d="M12 9v5m0 3v1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="brand">
+      <button class="icon-button mobile-params" id="open-params" aria-label="打开参数面板"><svg><use href="#i-sliders"/></svg></button>
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div><div class="brand-name">临界 <span>CRITICAL MASS</span></div><div class="brand-subtitle">AI政治经济学实验室</div></div>
+    </div>
+    <div class="header-status"><i></i><span>本地确定性计算</span><b>存量—流量一致</b></div>
+    <div class="header-actions">
+      <button class="button ghost" id="open-model"><svg><use href="#i-book"/></svg>模型与口径</button>
+      <button class="button ghost" id="reset-all"><svg><use href="#i-reset"/></svg>重置</button>
+      <button class="button primary" id="export-json"><svg><use href="#i-download"/></svg>保存研究</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="模型参数">
+      <div class="sidebar-heading"><div><span>实验控制台</span><small>调整参数后自动重算</small></div><button class="icon-button sidebar-close" id="close-params" aria-label="关闭参数面板"><svg><use href="#i-close"/></svg></button></div>
+      <div class="parameter-groups" id="parameter-groups"></div>
+      <div class="sidebar-note"><svg><use href="#i-check"/></svg><span>全部参数均有中性默认值<br>无外部数据上传 · 可离线运行</span></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div><div class="eyebrow">ADVANCED AI · POLITICAL ECONOMY</div><h1>先进人工智能条件下资本主义</h1><p>任务、产能、有效需求与阶级分配的耦合动力学</p></div>
+        <div class="horizon-control"><label for="horizon">模拟期限</label><select id="horizon"><option value="20">20 年</option><option value="30" selected>30 年</option><option value="40">40 年</option><option value="50">50 年</option></select></div>
+      </section>
+
+      <section class="scenario-section" aria-label="情景预设">
+        <div class="section-label">研究情景</div>
+        <div class="scenario-list" id="scenario-list"></div>
+      </section>
+
+      <div class="notice warning" id="model-warning" hidden><svg><use href="#i-warning"/></svg><span></span></div>
+
+      <section class="kpi-grid" aria-label="核心指标">
+        <article class="kpi-card"><div class="kpi-label">实际总产出 <span>Y</span></div><strong id="kpi-output">—</strong><div class="kpi-foot" id="kpi-output-foot">基期 = 100</div></article>
+        <article class="kpi-card"><div class="kpi-label">实际产出增长 <span>g</span></div><strong id="kpi-growth">—</strong><div class="kpi-foot" id="kpi-growth-foot">平滑年度增速</div></article>
+        <article class="kpi-card"><div class="kpi-label">总失业率 <span>U</span></div><strong id="kpi-unemployment">—</strong><div class="kpi-foot" id="kpi-unemployment-foot">一般劳动 —</div></article>
+        <article class="kpi-card"><div class="kpi-label">劳动收入份额 <span>ω</span></div><strong id="kpi-labor-share">—</strong><div class="kpi-foot" id="kpi-labor-foot">基期 55.0%</div></article>
+        <article class="kpi-card"><div class="kpi-label">产能利用率 <span>u</span></div><strong id="kpi-utilization">—</strong><div class="kpi-foot" id="kpi-utilization-foot">需求实现程度</div></article>
+        <article class="kpi-card accent"><div class="kpi-label">当前增长瓶颈 <span>min Q</span></div><strong id="kpi-bottleneck">—</strong><div class="kpi-foot" id="kpi-bottleneck-foot">五类产能最小项</div></article>
+      </section>
+
+      <section class="playback-bar" aria-label="时间播放控制">
+        <div class="playback-buttons"><button class="play-button" id="play"><svg><use href="#i-play"/></svg><span>播放演化</span></button><button class="icon-button" id="step" aria-label="前进一个季度"><svg><use href="#i-step"/></svg></button></div>
+        <span class="time-readout" id="time-readout">第 30.00 年</span>
+        <input type="range" id="timeline" min="0" max="120" value="120" aria-label="模拟时间">
+        <label class="compare-toggle"><input type="checkbox" id="compare"><span></span>叠加中性基准</label>
+        <select id="speed" aria-label="播放速度"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+        <button class="button small ghost" id="export-csv"><svg><use href="#i-download"/></svg>CSV</button>
+      </section>
+
+      <nav class="view-tabs" aria-label="研究视图" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="overview">总览</button>
+        <button role="tab" aria-selected="false" data-tab="labor">劳动与工时</button>
+        <button role="tab" aria-selected="false" data-tab="distribution">阶级与分配</button>
+        <button role="tab" aria-selected="false" data-tab="innovation">创新与利润</button>
+        <button role="tab" aria-selected="false" data-tab="physical">物质约束</button>
+        <button role="tab" aria-selected="false" data-tab="phase">动力相图</button>
+        <button role="tab" aria-selected="false" data-tab="uncertainty">不确定性</button>
+        <button role="tab" aria-selected="false" data-tab="audit">核算审计</button>
+      </nav>
+
+      <section class="tab-panel active" id="panel-overview" role="tabpanel">
+        <div class="overview-layout">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>生产可能性与需求实现</h2><p>实际产出受需求和五类物质产能中的最小项共同约束</p></div><button class="icon-button chart-download" data-target="chart-output" aria-label="下载产出图"><svg><use href="#i-download"/></svg></button></div><div class="chart" id="chart-output"></div></article>
+          <article class="panel system-panel"><div class="panel-heading"><div><h2>系统状态</h2><p id="system-year">第30年</p></div><span class="status-chip" id="system-status">需求约束</span></div><div class="utilization-gauge" id="utilization-gauge"><div><strong>—</strong><span>产能利用率</span></div></div><div class="system-stats"><div><span>未满足需求</span><b id="unmet-demand">—</b></div><div><span>政府债务 / GDP</span><b id="debt-ratio">—</b></div><div><span>净生产性利润率</span><b id="profit-rate">—</b></div><div><span>在岗劳动利用率</span><b id="labor-utilization">—</b></div></div><div class="bottleneck-list" id="bottleneck-list"></div></article>
+        </div>
+        <div class="two-column">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>需求构成</h2><p>消费、投资与政府实际支出，基期 = 1</p></div></div><div class="chart compact" id="chart-demand"></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>增长与积累</h2><p>产出增长、劳动生产率增长与净资本收益率</p></div></div><div class="chart compact" id="chart-growth"></div></article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-labor" role="tabpanel" hidden>
+        <div class="two-column"><article class="panel chart-panel"><div class="panel-heading"><div><h2>失业的分化</h2><p>总失业率、一般劳动与稀缺专家</p></div></div><div class="chart" id="chart-unemployment"></div></article><article class="panel chart-panel"><div class="panel-heading"><div><h2>时间主权</h2><p>人均工时指数；下降表示更多劳动节约转化为闲暇</p></div></div><div class="chart" id="chart-hours"></div></article></div>
+        <div class="two-column"><article class="panel chart-panel"><div class="panel-heading"><div><h2>实际年工资与劳动生产率</h2><p>年工资包含工时变化；各指数以基期年产出和人口口径归一化</p></div></div><div class="chart" id="chart-wages"></div></article><article class="panel"><div class="panel-heading"><div><h2>劳动市场核算</h2><p>生产所需劳动与带薪就业并不强制相等</p></div></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>指标</th><th>当前值</th><th>解释</th></tr></thead><tbody id="labor-table"></tbody></table></div></article></div>
+      </section>
+
+      <section class="tab-panel" id="panel-distribution" role="tabpanel" hidden>
+        <div class="class-cards" id="class-cards"></div>
+        <div class="two-column"><article class="panel chart-panel"><div class="panel-heading"><div><h2>三类家庭人均税后实际收入</h2><p>按基期总人口 = 1、基期年产出 = 1归一化</p></div></div><div class="chart" id="chart-class-income"></div></article><article class="panel chart-panel"><div><div class="panel-heading"><div><h2>劳动份额与组间不平等</h2><p>基尼仅由三组均值计算，是完整基尼的下界</p></div></div></div><div class="chart" id="chart-inequality"></div></article></div>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>财产索取权</h2><p>所有者、专家和一般家庭持有资本及政府债权的份额</p></div></div><div class="chart compact" id="chart-ownership"></div></article>
+      </section>
+
+      <section class="tab-panel" id="panel-innovation" role="tabpanel" hidden>
+        <div class="two-column"><article class="panel chart-panel"><div class="panel-heading"><div><h2>采用、自动化与新产业</h2><p>技术暴露经过采用和任务重组形成自动化；商业化强度在下方单独检验</p></div></div><div class="chart" id="chart-innovation"></div></article><article class="panel chart-panel"><div class="panel-heading"><div><h2>利润与稀缺租金</h2><p>以基期年产出为1；生产性利润与IP、能源、资源租金分开</p></div></div><div class="chart" id="chart-rents"></div></article></div>
+        <article class="panel"><div class="panel-heading"><div><h2>创新的三个净值检验</h2><p>技术可行性不自动等于商业可行性或社会净收益</p></div></div><div class="innovation-checks" id="innovation-checks"></div></article>
+      </section>
+
+      <section class="tab-panel" id="panel-physical" role="tabpanel" hidden>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>五类满负荷产能</h2><p>每一期实际产能取五条曲线的最小值</p></div></div><div class="chart" id="chart-capacity"></div><div class="ribbon-wrap"><label>主导瓶颈变迁</label><div id="bottleneck-ribbon"></div></div></article>
+        <div class="two-column"><article class="panel chart-panel"><div class="panel-heading"><div><h2>能源吞吐与强度</h2><p>实际使用不超过可用供给；强度基期 = 1</p></div></div><div class="chart" id="chart-energy"></div></article><article class="panel chart-panel"><div class="panel-heading"><div><h2>资源吞吐与强度</h2><p>资源流量约束不含地外开发或无限存量假设</p></div></div><div class="chart" id="chart-resource"></div></article></div>
+      </section>
+
+      <section class="tab-panel" id="panel-phase" role="tabpanel" hidden>
+        <div class="phase-layout"><article class="panel chart-panel"><div class="panel-heading"><div><h2>就业率—劳动份额相图</h2><p>观察分配冲突是否形成周期、稳定收敛或结构性漂移</p></div></div><div class="chart" id="chart-phase"></div></article><article class="panel"><div class="panel-heading"><div><h2>路径判读</h2><p>相图不是危机分类器</p></div></div><div class="phase-notes"><div><b>闭合或往复轨道</b><p>工资、就业和积累之间可能存在持续反馈，但不证明现实周期固定。</p></div><div><b>向低位漂移</b><p>可能表示需求不足、劳动替代或瓶颈转移，需要结合其他视图判断。</p></div><div><b>触及产能边界</b><p>利用率100%时，新增名义需求不能继续转化为实际产出。</p></div></div></article></div>
+      </section>
+
+      <section class="tab-panel" id="panel-uncertainty" role="tabpanel" hidden>
+        <article class="panel"><div class="uncertainty-head"><div><h2>关键参数的情景分布</h2><p>对AI能力、采用速度、需求替代和能源资源增速进行固定种子抽样。区间是敏感性结果，不是统计置信区间。</p></div><div class="uncertainty-actions"><select id="uncertainty-variable"><option value="Y">实际总产出</option><option value="unemployment">总失业率</option><option value="laborShare">劳动收入份额</option><option value="u">产能利用率</option></select><button class="button primary" id="run-uncertainty">运行 80 次抽样</button></div></div><div class="uncertainty-empty" id="uncertainty-empty"><div class="empty-figure"><span></span><span></span><span></span></div><h3>用分布而不是单一路径检查结论</h3><p>抽样约需一秒；所有计算均在本机完成。</p></div><div class="chart" id="chart-uncertainty" hidden></div></article>
+      </section>
+
+      <section class="tab-panel" id="panel-audit" role="tabpanel" hidden>
+        <div class="audit-summary" id="audit-summary"></div>
+        <article class="panel"><div class="panel-heading"><div><h2>逐期核算审计</h2><p>所有残差应接近浮点计算精度；较大的残差意味着模型实现错误</p></div></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>恒等式或约束</th><th>当前残差 / 数值</th><th>状态</th></tr></thead><tbody id="audit-table"></tbody></table></div></article>
+        <article class="panel evidence-panel"><div class="panel-heading"><div><h2>证据与解释边界</h2><p>区分可校准的初始比率与只能作为情景假设的AI参数</p></div></div><div class="evidence-grid"><div><b>统计锚点</b><p>劳动份额、失业率、产能利用率、资本产出比、折旧和能源强度采用ILO、OECD、Fed、BEA与IEA的发达经济体近似值。</p></div><div><b>理论机制</b><p>任务替代与新任务承接Acemoglu–Restrepo；需求—分配承接Bhaduri–Marglin；工资冲突承接Goodwin；物理约束采用SFC/SFF思路。</p></div><div><b>不作出的承诺</b><p>不预测强AI出现年份，不输出社会崩溃概率，不把组间基尼当成个人基尼，不把情景区间当成频率学置信区间。</p></div></div></article>
+      </section>
+
+      <footer class="app-footer"><span>模型版本 1.0 · 季度步长 · 封闭实际经济</span><span>情景分析工具，而非点预测</span></footer>
+    </main>
+  </div>
+
+  <dialog id="model-dialog" class="model-dialog">
+    <div class="dialog-heading"><div><span class="eyebrow">MODEL DOCUMENTATION</span><h2>模型结构与经济口径</h2></div><button class="icon-button" id="close-model" aria-label="关闭模型说明"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body">
+      <section><h3>01 · 产能与实际产出</h3><div class="formula">Q = min(A<sub>K</sub>K, B<sub>S</sub>L<sub>S</sub>/h<sub>S</sub>, B<sub>O</sub>L<sub>O</sub>/h<sub>O</sub>, E/e, R/r)</div><div class="formula">Y = min(D, Q),　D = C + I + G</div><p>产能是满负荷物理可能性，实际产出还受有效需求约束。产能不足时按比例配给实际订单，未满足需求单独记录。</p></section>
+      <section><h3>02 · 自动化与新任务</h3><div class="formula">ȧ = λ<sub>a</sub>[a*(A,z) − a]</div><p>前沿能力A、采用率z和实际自动化a分别演化。新产业必须同时通过商业化收益检验，其劳动、需求和资源效应分别进入模型。</p></section>
+      <section><h3>03 · 工资、工时与就业</h3><div class="formula">g<sub>w</sub>* = χg<sub>prod</sub> + φ(e − e₀) + β(L − L₀) − λ<sub>ω</sub> ln(ω/ω*)</div><p>工资同时受生产率、就业率和目标劳动份额影响。带薪就业包含在岗闲置，生产所需劳动则严格由实际产出和任务系数决定。</p></section>
+      <section><h3>04 · 分配与利润</h3><div class="formula">Y = W<sub>S</sub> + W<sub>O</sub> + Π,　Π = Π<sub>P</sub> + R<sub>IP</sub> + R<sub>E</sub> + R<sub>R</sub></div><div class="formula">r<sub>gross</sub> = Π<sub>P</sub>/K = π<sub>P</sub>uκ</div><p>生产性利润和稀缺租金分别报告。资本收益、税收、转移支付和所有权共同决定三类家庭收入。</p></section>
+      <section><h3>05 · 存量—流量一致</h3><div class="formula">K̇ = I − δK − δ<sub>cd</sub>ṅK,　Ḃ = G + T + iB − Tax</div><div class="formula">S<sub>private</sub> = I + Deficit</div><p>所有实际流量逐期闭合。模型不包含私人银行信用、资产重估、国际贸易或气候损害，因此不能用于研究这些特定危机机制。</p></section>
+      <section><h3>06 · 使用建议</h3><p>先运行中性情景，再一次改变少量机制；比较总产出、就业、工时、阶级收入和财政债务，而不是只看GDP。对强AI参数使用不确定性视图，并把结果称为条件情景。</p></section>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

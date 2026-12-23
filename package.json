@@ -1,0 +1,14 @@
+{
+  "name": "ai-political-economy-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "先进人工智能条件下的政治经济学动力学模拟器",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "build": "node build-standalone.mjs",
+    "build:en": "node build-english.mjs",
+    "test": "node --test tests/*.test.js"
+  }
+}
