@@ -52,6 +52,6 @@ test('双语 README 使用 GitHub 兼容的数学语法且公式块闭合', asyn
     }
     assert.equal(displayMath, false, `${name} 存在未闭合的数学块`);
     assert.equal(fencedCode, false, `${name} 存在未闭合的代码块`);
-    assert.equal(displayBlocks, 29, `${name} 数学块数量异常`);
+    assert.equal(displayBlocks, 47, `${name} 数学块数量异常`);
   }
 });
