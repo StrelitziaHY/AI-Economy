@@ -24,6 +24,14 @@
 - 提供六种预设、中性基准叠加、季度播放、SVG 图表、固定种子敏感性分析、CSV/JSON/SVG 导出和逐期核算审计。
 - 中英文单文件均由同一组源码构建，保证数值行为一致。
 
+## 计算流程总览
+
+[![AI-Economy 关键量计算流程与反馈](AI-Economy-flowchart.png)](AI-Economy-flowchart.png)
+
+图中只保留符号而不展示计算公式：彩色实线表示同期决定或约束，蓝色粗线串联需求、产能与产出，橙色虚线表示跨期反馈或状态回接。
+
+[查看高清 PNG](AI-Economy-flowchart.png) · [下载可编辑 SVG](AI-Economy-flowchart.svg)
+
 ## 模型公式
 
 以下公式描述的是**实际实现的简约形式模型**，而非仅列出理论灵感。权威实现见 [`src/model.js`](src/model.js)，默认值与取值范围见 [`src/parameters.js`](src/parameters.js)。数学符号是源码中描述性变量名的文档简写，并不表示另一套模型。除明确说明为基期校准锚点的数值外，方程中的数值系数均为透明可调的情景选择，而不是计量估计结果。

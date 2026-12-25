@@ -24,6 +24,14 @@ The same two files also work offline. Download [`index-en.html`](index-en.html) 
 - Provides six presets, a neutral baseline overlay, quarterly playback, SVG charts, fixed-seed sensitivity analysis, CSV/JSON/SVG export, and period-by-period accounting audits.
 - Keeps Chinese and English numerical behavior identical by building both standalone editions from the same source modules.
 
+## Calculation flow at a glance
+
+[![AI-Economy calculation flow and feedback](AI-Economy-flowchart-en.png)](AI-Economy-flowchart-en.png)
+
+The diagram uses symbols rather than formulas: colored solid arrows trace same-period determination and constraints, the thick blue chain links demand, capacity, and output, and orange dashed arrows indicate lagged feedback or state returns.
+
+[Open the full-resolution PNG](AI-Economy-flowchart-en.png) · [Download the editable SVG](AI-Economy-flowchart-en.svg)
+
 ## Model equations
 
 The equations below describe the **implemented reduced-form model**, not merely its qualitative inspiration. The authoritative implementation is [`src/model.js`](src/model.js), with defaults and bounds in [`src/parameters.js`](src/parameters.js). Mathematical symbols are concise documentation notation for the descriptive variable names used in the source. Numerical coefficients are transparent scenario choices unless explicitly described as initial calibration anchors.
